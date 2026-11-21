@@ -1,0 +1,5 @@
+source,destination
+.\Override\custom.txt,.\swkotor\Override\custom.txt
+.\Override\custpnl_p.gui,.\swkotor\Override\custpnl_p.gui
+.\Override\equip_p.gui,.\swkotor\Override\equip_p.gui
+.\Override\optgraphics_p.gui,.\swkotor\Override\optgraphics_p.gui
