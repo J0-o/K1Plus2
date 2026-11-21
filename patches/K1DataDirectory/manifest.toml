@@ -1,0 +1,11 @@
+[patch]
+id = "swkotor-data-directory"
+name = "K1 Data Directory"
+version = "0.1.1"
+author = "J"
+description = "Uses the swkotor folder beside the K2 executable for K1 game data and saves."
+requires = []
+conflicts = []
+
+[patch.supported_versions]
+kotor2_gog_aspyr = "777BEE235A9E8BDD9863F6741BC3AC54BB6A113B62B1D2E4D12BBE6DB963A914"
