@@ -1,0 +1,9 @@
+[metadata]
+target_versions = ["777BEE235A9E8BDD9863F6741BC3AC54BB6A113B62B1D2E4D12BBE6DB963A914"]
+
+# Use the creature template's class levels when MultiplierSet is missing.
+[[hooks]]
+address = 0x006ECF9A
+type = "static"
+original_bytes = [0x0F, 0xB6, 0x95, 0x30, 0xFC, 0xFF, 0xFF, 0x52]
+replacement_bytes = [0x6A, 0x00, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90]
