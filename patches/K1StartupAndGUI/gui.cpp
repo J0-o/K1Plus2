@@ -42,6 +42,19 @@ bool exists(const char* name) {
     return attr != INVALID_FILE_ATTRIBUTES && !(attr & FILE_ATTRIBUTE_DIRECTORY);
 }
 
+constexpr ExoString guiDrive{"K2GUI", sizeof("K2GUI")};
+constexpr ExoString gameRoot{"..\\", sizeof("..\\")};
+constexpr ExoString guiKey{"K2GUI:chitin", sizeof("K2GUI:chitin")};
+constexpr ExoString guiOverride{"K2GUI:Override", sizeof("K2GUI:Override")};
+
+const ExoString* guiCompanion(const uintptr_t* frame) {
+    const auto* name = reinterpret_cast<const ExoString*>(frame[2]);
+    if (!name->text) return nullptr;
+    if (frame[3] == 1 && !_stricmp(name->text, "HD0:chitin")) return &guiKey;
+    if (frame[3] == 2 && !_stricmp(name->text, "OVERRIDE:")) return &guiOverride;
+    return nullptr;
+}
+
 // Open a separate K2 talk table for menu text.
 struct LayoutTalkTable {
     alignas(4) uint8_t table[0x58]{};
@@ -60,6 +73,43 @@ struct LayoutTalkTable {
         reinterpret_cast<Destroy>(image + 0x227640)(table);
     }
 };
+}
+
+// Mount the K2 table first so the nested Override keeps priority.
+extern "C" void __cdecl MountGuiResources(uintptr_t* frame, void* manager) {
+    const auto* mount = guiCompanion(frame);
+    if (!mount || !exists("..\\chitin.key") || !exists("chitin.key")) return;
+    const auto image = reinterpret_cast<uintptr_t>(GetModuleHandleW(nullptr));
+    auto base = *reinterpret_cast<uint8_t**>(image + 0x611BE8);
+    auto aliases = *reinterpret_cast<void**>(base + 0x0C);
+    using GetPath = const ExoString* (__thiscall*)(void*, const ExoString*, int);
+    using AddAlias = void (__thiscall*)(void*, const ExoString*, const ExoString*);
+    auto path = reinterpret_cast<GetPath>(image + 0x20B820)(aliases, &guiDrive, 0);
+    if (!path->text || !*path->text)
+        reinterpret_cast<AddAlias>(image + 0x20B800)(aliases, &guiDrive, &gameRoot);
+    using AddTable = int (__thiscall*)(void*, const ExoString*, unsigned, unsigned);
+    int loaded = reinterpret_cast<AddTable>(image + 0x21B0B0)(manager, mount, frame[3], 0);
+    if (mount == &guiKey) active = loaded != 0;
+}
+
+// Release the companion table when the engine removes its campaign table.
+extern "C" void __cdecl UnmountGuiResources(uintptr_t* frame, void* manager) {
+    const auto* mount = guiCompanion(frame);
+    if (!mount) return;
+    const auto image = reinterpret_cast<uintptr_t>(GetModuleHandleW(nullptr));
+    using RemoveTable = int (__thiscall*)(void*, const ExoString*, unsigned);
+    reinterpret_cast<RemoveTable>(image + 0x21CB30)(manager, mount, frame[3]);
+}
+
+// An empty resource name makes AddKey skip this entry during indexing.
+extern "C" void __cdecl FilterGuiResource(uintptr_t* frame, const uint8_t* table) {
+    const auto* name = reinterpret_cast<const ExoString*>(table + 0x20)->text;
+    if (!name) return;
+    const bool layout = static_cast<uint16_t>(frame[3]) == 2047;
+    const bool skip = layout ? active && !_stricmp(name, "HD0:chitin")
+                             : (!_stricmp(name, guiKey.text) || !_stricmp(name, guiOverride.text));
+    static const char emptyResRef[16]{};
+    if (skip) frame[2] = reinterpret_cast<uintptr_t>(emptyResRef);
 }
 
 // Both texture hooks read arguments from the engine stack frame.
@@ -89,9 +139,9 @@ extern "C" void __cdecl RouteGuiFile(uintptr_t* frame) {
     auto mode = reinterpret_cast<const char*>(frame[3]);
     if (!path || !mode || mode[0] != 'r' || strchr(mode, '+')) return;
     if (path[0] == '.' && path[1] == '\\') path += 2;
-    if (_stricmp(path, "chitin.key") == 0) {
-        active = exists("k1k2-gui\\chitin.key");
-        if (active) frame[2] = reinterpret_cast<uintptr_t>("k1k2-gui\\chitin.key");
+    if ((!_stricmp(path, "override/custom.txt") || !_stricmp(path, "override\\custom.txt")) &&
+        !exists(path) && exists("..\\Override\\custom.txt")) {
+        frame[2] = reinterpret_cast<uintptr_t>("..\\Override\\custom.txt");
     } else if (active && _stricmp(path, "texturepacks\\k1k2gui.erf") == 0) {
         frame[2] = reinterpret_cast<uintptr_t>("..\\TexturePacks\\swpc_tex_gui.erf");
     }

@@ -122,3 +122,45 @@ type = "pointer"
 [[hooks.parameters]]
 source = "ecx"
 type = "pointer"
+
+# Mount the original K2 resources alongside the campaign.
+[[hooks]]
+address = 0x0061B0D5
+type = "detour"
+function = "MountGuiResources"
+original_bytes = [0x89, 0x4D, 0xA4, 0xC7, 0x45, 0xCC, 0x00, 0x00, 0x00, 0x00]
+skip_original_bytes = false
+[[hooks.parameters]]
+source = "ebp"
+type = "pointer"
+[[hooks.parameters]]
+source = "ecx"
+type = "pointer"
+
+# Remove the K2 tables with their campaign counterparts.
+[[hooks]]
+address = 0x0061CB36
+type = "detour"
+function = "UnmountGuiResources"
+original_bytes = [0x89, 0x4D, 0xE8, 0xC7, 0x45, 0xF8, 0x00, 0x00, 0x00, 0x00]
+skip_original_bytes = false
+[[hooks.parameters]]
+source = "ebp"
+type = "pointer"
+[[hooks.parameters]]
+source = "ecx"
+type = "pointer"
+
+# Keep only GUI layouts from the outer game.
+[[hooks]]
+address = 0x0062E5CD
+type = "detour"
+function = "FilterGuiResource"
+original_bytes = [0x89, 0x8D, 0x28, 0xFF, 0xFF, 0xFF]
+skip_original_bytes = false
+[[hooks.parameters]]
+source = "ebp"
+type = "pointer"
+[[hooks.parameters]]
+source = "ecx"
+type = "pointer"
