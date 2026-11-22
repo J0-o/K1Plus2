@@ -1,0 +1,11 @@
+[patch]
+id = "k1-dialogue-resources"
+name = "K1 Streamwaves Assets"
+version = "0.1.2"
+author = "J"
+description = "Plays dialogue from the original K1 streamwaves recordings."
+requires = ["swkotor-data-directory"]
+conflicts = []
+
+[patch.supported_versions]
+kotor2_gog_aspyr = "777BEE235A9E8BDD9863F6741BC3AC54BB6A113B62B1D2E4D12BBE6DB963A914"
