@@ -1,0 +1,11 @@
+[patch]
+id = "k1-swoop-controls"
+name = "K1 Swoop Controls"
+version = "0.1.0"
+author = "J"
+description = "Lets the fire controls launch and shift the swoop bike on K1 tracks."
+requires = ["swkotor-data-directory"]
+conflicts = []
+
+[patch.supported_versions]
+kotor2_gog_aspyr = "777BEE235A9E8BDD9863F6741BC3AC54BB6A113B62B1D2E4D12BBE6DB963A914"
