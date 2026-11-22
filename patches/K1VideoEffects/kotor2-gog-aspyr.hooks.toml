@@ -1,0 +1,30 @@
+[metadata]
+target_versions = ["777BEE235A9E8BDD9863F6741BC3AC54BB6A113B62B1D2E4D12BBE6DB963A914"]
+
+# ModulationRed
+[[hooks]]
+address = 0x009871E1
+type = "static"
+original_bytes = [0x5F]
+replacement_bytes = [0x00]
+
+# ModulationGreen
+[[hooks]]
+address = 0x009871CF
+type = "static"
+original_bytes = [0x5F]
+replacement_bytes = [0x00]
+
+# ModulationBlue
+[[hooks]]
+address = 0x009871BA
+type = "static"
+original_bytes = [0x5F]
+replacement_bytes = [0x00]
+
+# Saturation
+[[hooks]]
+address = 0x009871A6
+type = "static"
+original_bytes = [0x5F]
+replacement_bytes = [0x00]
