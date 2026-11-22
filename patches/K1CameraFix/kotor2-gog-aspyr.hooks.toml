@@ -1,0 +1,9 @@
+[metadata]
+target_versions = ["777BEE235A9E8BDD9863F6741BC3AC54BB6A113B62B1D2E4D12BBE6DB963A914"]
+
+# Add the area's base pitch to the player's camera tilt.
+[[hooks]]
+address = 0x004E653F
+type = "static"
+original_bytes = [0xDC, 0x05, 0x00, 0x79, 0x98, 0x00]
+replacement_bytes = [0xD8, 0x80, 0x78, 0x01, 0x00, 0x00]
