@@ -1,0 +1,11 @@
+[patch]
+id = "k1-conversation-actions"
+name = "K1 Conversation Actions"
+version = "0.1.3"
+author = "J"
+description = "Uses K1 action queues and AI priority when starting a conversation."
+requires = ["swkotor-data-directory"]
+conflicts = []
+
+[patch.supported_versions]
+kotor2_gog_aspyr = "777BEE235A9E8BDD9863F6741BC3AC54BB6A113B62B1D2E4D12BBE6DB963A914"
