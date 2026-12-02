@@ -1,0 +1,10 @@
+[metadata]
+target_versions = ["777BEE235A9E8BDD9863F6741BC3AC54BB6A113B62B1D2E4D12BBE6DB963A914"]
+
+# OnPanelAdded compares the module name before enabling and showing both arrows.
+# Reuse the executable's existing ebo_m12aa string at 0098FC1C.
+[[hooks]]
+address = 0x0059F9C6
+type = "static"
+original_bytes = [0x68, 0xC4, 0xE0, 0x98, 0x00]
+replacement_bytes = [0x68, 0x1C, 0xFC, 0x98, 0x00]
