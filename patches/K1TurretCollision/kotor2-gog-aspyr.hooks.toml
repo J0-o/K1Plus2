@@ -1,0 +1,9 @@
+[metadata]
+target_versions = ["777BEE235A9E8BDD9863F6741BC3AC54BB6A113B62B1D2E4D12BBE6DB963A914"]
+
+# Use the HitBullet suffix of OnHitBullet for the case-insensitive part lookup.
+[[hooks]]
+address = 0x0055CF44
+type = "static"
+original_bytes = [0x68, 0xC0, 0x66, 0x98, 0x00]
+replacement_bytes = [0x68, 0x26, 0xEC, 0x98, 0x00]
