@@ -1,0 +1,11 @@
+[patch]
+id = "k1-script-actions"
+name = "K1 Script Actions"
+version = "0.1.1"
+author = "J"
+description = "Routes the four late K1 NWScript actions to their K2 movie and Yavin door handlers."
+requires = ["swkotor-data-directory"]
+conflicts = []
+
+[patch.supported_versions]
+kotor2_gog_aspyr = "777BEE235A9E8BDD9863F6741BC3AC54BB6A113B62B1D2E4D12BBE6DB963A914"
