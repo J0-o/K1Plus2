@@ -1,7 +1,7 @@
 [patch]
 id = "k1-campaign-hardcodes"
 name = "K1 Campaign Hardcodes"
-version = "0.1.0"
+version = "0.1.1"
 author = "J"
 description = "Adapts hardcoded K2 engine behavior for the K1 campaign."
 requires = ["k1-equipment-arrows"]

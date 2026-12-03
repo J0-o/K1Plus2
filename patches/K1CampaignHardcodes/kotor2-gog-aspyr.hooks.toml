@@ -1,6 +1,13 @@
 [metadata]
 target_versions = ["777BEE235A9E8BDD9863F6741BC3AC54BB6A113B62B1D2E4D12BBE6DB963A914"]
 
+# Skip the War Veteran grant after processing normal starting feats.
+[[hooks]]
+address = 0x00492562
+type = "static"
+original_bytes = [0x74, 0x3D]
+replacement_bytes = [0xEB, 0x3D]
+
 # Read K1 XP thresholds through level 20 and fill cache slots 21-50 with the level-20 threshold.
 [[hooks]]
 address = 0x0050AA08
