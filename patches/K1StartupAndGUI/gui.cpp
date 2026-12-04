@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <iterator>
 #include <cstring>
+#include <cwchar>
 
 namespace {
 #include "menu-sources.h"
@@ -73,6 +74,85 @@ struct LayoutTalkTable {
         reinterpret_cast<Destroy>(image + 0x227640)(table);
     }
 };
+}
+
+extern "C" HMODULE __cdecl CursorResourceModule(unsigned id) {
+    // Keep the resource mapping for the lifetime of the game's shared cursor handles.
+    static const HMODULE k1 = []() -> HMODULE {
+        wchar_t path[32768];
+        const DWORD length = GetModuleFileNameW(nullptr, path, std::size(path));
+        if (!length || length >= std::size(path)) return nullptr;
+        wchar_t* slash = std::wcsrchr(path, L'\\');
+        constexpr wchar_t suffix[] = L"swkotor\\swkotor.exe";
+        if (!slash || (slash + 1 - path) + std::size(suffix) > std::size(path)) return nullptr;
+        std::copy_n(suffix, std::size(suffix), slash + 1);
+        return LoadLibraryExW(path, nullptr, LOAD_LIBRARY_AS_DATAFILE | LOAD_LIBRARY_AS_IMAGE_RESOURCE);
+    }();
+    if (k1 && FindResourceW(k1, MAKEINTRESOURCEW(id), MAKEINTRESOURCEW(12))) // RT_GROUP_CURSOR
+        return k1;
+    return GetModuleHandleW(nullptr);
+}
+
+extern "C" void __cdecl QueueLegalMovie(void* const* frame) {
+    static constexpr ExoString movie{"legal", sizeof("legal")};
+    const auto image = reinterpret_cast<uintptr_t>(GetModuleHandleW(nullptr));
+    using AddMovie = int (__thiscall*)(void*, const ExoString*, int);
+    auto* client = frame[-(0x58 / 4)];
+    reinterpret_cast<AddMovie>(image + 0x4D510)(client, &movie, 1);
+}
+
+extern "C" void __cdecl MatchCheckboxTextColor(uint8_t* const* frame) {
+    auto* checkbox = frame[-3];
+    const auto* textColor = checkbox + 0x178 + 0x1C;
+    // Normal, highlighted, checked, and checked-highlighted icon tints.
+    constexpr size_t iconColors[] = {0x98, 0x110, 0x200, 0x278};
+    for (auto offset : iconColors)
+        std::memcpy(checkbox + offset, textColor, 3 * sizeof(float));
+}
+
+extern "C" void __cdecl SetActiveTabColors(const uintptr_t* frame) {
+    constexpr int tabCount = 8;
+    const auto panel = reinterpret_cast<const uint8_t*>(frame[-2]);
+    const auto selected = frame[2];
+    if (selected >= tabCount || *reinterpret_cast<const int*>(panel + 0x28) < 2 * tabCount)
+        return;
+    const auto controls = *reinterpret_cast<uint8_t* const* const*>(panel + 0x24);
+    constexpr float blue[] = {0, 175.f / 255, 1};
+    constexpr float green[] = {0, 192.f / 255, 20.f / 255};
+    constexpr float yellow[] = {1, 1, 31.f / 255};
+    // top_p IDs 0-7 are the icon labels and 8-15 are their button borders.
+    for (int tab = 0; tab < tabCount; ++tab) {
+        const bool activeTab = static_cast<uintptr_t>(tab) == selected;
+        const auto color = activeTab ? green : blue;
+        auto icon = controls[tab];
+        auto button = controls[tab + tabCount];
+        if (icon && button) {
+            std::memcpy(icon + 0x88, color, sizeof(blue));
+            std::memcpy(icon + 0x170, color, sizeof(blue));
+            std::memcpy(button + 0x98, color, sizeof(blue));
+            std::memcpy(button + 0x110, activeTab ? green : yellow, sizeof(blue));
+        }
+    }
+}
+
+extern "C" void __cdecl SetSaveButtonColors(uint8_t* panel, const uintptr_t* frame) {
+    struct Color { float red, green, blue; };
+    const auto image = reinterpret_cast<uintptr_t>(GetModuleHandleW(nullptr));
+    const auto entry = reinterpret_cast<const uint8_t*>(frame[-9]);
+    const auto flags = *reinterpret_cast<const uint32_t*>(entry + 0x1D0);
+    const bool saveMode = (panel[0x68] & 1) != 0;
+    const auto* cancel = panel + 0x10C0;
+    const auto& text = *reinterpret_cast<const Color*>(cancel + 0x178 + 0x2C);
+    const auto& border = *reinterpret_cast<const Color*>(cancel + 0x98);
+    const auto& disabled = *reinterpret_cast<const Color*>(image + 0x6134AC);
+    using SetDefaultColor = void (__thiscall*)(void*, const Color*);
+    const auto setText = reinterpret_cast<SetDefaultColor>(image + 0x515510);
+    auto apply = [&](uint8_t* button, bool available) {
+        setText(button + 0x178, available ? &text : &border);
+        *reinterpret_cast<Color*>(button + 0x98) = available ? border : disabled;
+    };
+    apply(panel + 0xEF0, saveMode || (flags & 0x20) == 0);
+    apply(panel + 0x1290, (flags & 1) != 0);
 }
 
 // Mount the K2 table first so the nested Override keeps priority.
