@@ -1,0 +1,55 @@
+Force Speed Effects
+ON: Frame Buffer Effects are active when using the Force Speed power\n\nOFF: Frame Buffer Effects are not active when using the Force Speed power
+You have too many cloud saves. Please delete some old cloud saves before saving, or save a non-cloud save instead.
+More Games
+Cloud Save
+This game needs Steam. Please make sure that Steam client is running and logged on with a Steam account that has this game in Library, then run the game again. The game will now exit.
+The Steam account you are logged on does not have this game in Library. Please switch Steam accounts to the correct one, or register the game on your Steam account using provided code. The game will now exit.
+Spacebar
+Escape
+Caps Lock
+%s has finished downloading.  You must restart the game to enable the mod.  Would you like to exit the game now?
+Effets de Vitesse de Force
+ACTIVÉ: Les effets du framebuffer sont actifs lors de l'utilisation de Vitesse de Force\n\nDÉSACTIVÉ: Les effets du framebuffer ne sont pas actifs lors de l'utilisation de Vitesse de Force
+Vous avez trop de sauvegardes sur le nuage. Veuillez effacer certaines anciennes sauvegardes sur le nuage avant de sauvegarder ou sélectionner un autre type de sauvegarde.
+Plus de Jeux
+Sauvegarde sur le nuage
+Ce jeu nécessite Steam. Veuillez vous assurer d’avoir démarré le client Steam et d’être connecté à un compte Steam comprenant Civilization Beyond Earth dans la bibliothèque Steam, puis redémarrez le jeu. Le jeu va maintenant quitter.
+Le compte Steam auquel vous êtes connecté ne dispose pas de ce jeu dans sa Bibliothèque. Veuillez vous connecter au bon compte Steam ou enregistrer le jeu sur votre compte Steam avec le code fourni. Le jeu va maintenant être quitté.
+Barre d'espace
+Échap.
+Ver. Num.
+Téléchargement de %s terminé. Vous devez redémarrer le jeu pour activer le mod. Souhaitez-vous quitter le jeu maintenant ?
+Effetti velocità Forza
+SÌ: effetti framebuffer attivi quando è in uso il potere velocità Forza\n\nNO: effetti framebuffer non attivi quando è in uso il potere velocità Forza
+Hai troppi salvataggi cloud. Cancellane alcuni prima di salvare, o salva altrove.
+Altri Giochi
+Salvataggio Cloud
+Per questo gioco serve Steam. Assicurati che Steam sia in funzione e di aver effettuato l’accesso a un accout Steam che abbia questo gioco nella sua libreria, poi riavvia il gioco. Ora il gioco si chiuderà.
+L'account Steam a cui hai effettuato l'accesso non possiede questo gioco in Libreria. Passa al giusto account di login, o registra il gioco sul tuo accont Steam usando il codice fornito. Ora sarai condotto fuori dal gioco.
+Barra spaziatrice
+Esc
+Maiusc
+Il download del mod %s è terminato. Per abilitarlo devi riavviare il gioco. Vuoi uscire ora?
+Macht-Geschwindigkeit-Effekte
+AN: Framebuffer-Effekte sind bei Verwendung der Macht-Geschwindigkeit aktiv\n\nAUS: Framebuffer-Effekte sind bei Verwendung der Macht-Geschwindigkeit nicht aktiv
+Du hast zu viel belegten Speicher in der Cloud. Bitte lösche ein paar alte Speicherdateien in der Cloud oder speichere stattdessen nicht in der Cloud.
+Weitere Spiele
+Cloud-Speicher
+Dieses Spiel benötigt Steam, um laufen zu können. Versichern Sie sich, dass Steam läuft und dass Sie mit einem Steam-Account eingeloggt sind, der Civilization Beyond Earth in seiner Spielebibliothek hat. Dann lassen Sie das Spiel erneut laufen. Das Spiel wird nun beendet.
+Dieses Spiel befindet sich nicht in der Bibliothek des Steam-Kontos, bei dem du angemeldet bist. Bitte wechsle zu dem korrekten Steam-Konto oder registriere das Spiel bei deinem Steam-Konto mit dem angegebenen Code. Das Spiel wird jetzt beendet.
+Leertaste
+Escape
+Feststelltaste
+%s hat den Download beendet.  Du musst das Spiel neu starten, um den Mod zu aktivieren.  Möchtest du das Spiel jetzt verlassen?
+Efectos de velocidad de la Fuerza
+ENCENDIDO: los efectos de memoria intermedia están activos al usar el poder de velocidad de la Fuerza.\n\nAPAGADO: los efectos de memoria intermedia no están activos al usar el poder de velocidad de la Fuerza.
+Tienes demasiadas partidas guardadas en la nube. Borra datos de guardado antiguos de la nube para poder seguir guardando partidas, o guarda la partida fuera de la nube.
+Más Juegos
+Guardado en la nube
+Este juego requiere Steam. Asegúrate de que el cliente de Steam se esté ejecutando con una cuenta de Steam que tenga este juego en la biblioteca, y vuelve a ejecutar el juego. El juego se va a cerrar.
+La cuenta de Steam con la que has iniciado sesión no cuenta con este juego en la biblioteca. Por favor, inicia sesión con la cuenta correcta de Steam o registra el juego en tu cuenta de Steam usando el código que se te ha proporcionado. El juego se va a cerrar.
+Barra espaciadora
+Escape
+Bloq Mayús
+%s se ha terminado de descargar y, para activarlo, tienes que reiniciar el juego. ¿Quieres salir ahora del juego?
