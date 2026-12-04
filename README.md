@@ -2,7 +2,7 @@
 
 ## Requirments
 - Knights of the Old Republic and Knights of the Old Republic II The Sith Lords
-- GOG version or [Steam Version converted to patch compatible exe](https://j0-o.github.io/kotor2converter/)
+- GOG Aspyr version of K2 or [Steam Version converted to patch compatible exe](https://j0-o.github.io/kotor2converter/)
 - [Kotor Patch Manager](https://github.com/LaneDibello/Kotor-Patch-Manager/releases)
 
 ## Installation
