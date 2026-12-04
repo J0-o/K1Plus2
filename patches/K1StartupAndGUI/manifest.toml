@@ -1,7 +1,7 @@
 [patch]
 id = "k1-skills-info-gui"
 name = "K1 Startup and GUI"
-version = "0.1.21"
+version = "0.1.22"
 author = "J"
 description = "Plays K1 startup movies, uses K1 hardware cursors and K2 menus and menu text, and starts new games on the Endar Spire."
 requires = ["swkotor-data-directory", "k1-model-compatibility"]
